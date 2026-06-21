@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="windowTitle">
+   <string>UDRMS - University Dormitory &amp; Restaurant Management System</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+
+      <!-- ================= STUDENTS TAB ================= -->
+      <widget class="QWidget" name="tabStudents">
+       <attribute name="title">
+        <string>Students</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="studentsTabLayout">
+        <item>
+         <widget class="QTableWidget" name="studentTable">
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Full Name</string></property></column>
+          <column><property name="text"><string>Academic Year</string></property></column>
+          <column><property name="text"><string>Dorm</string></property></column>
+          <column><property name="text"><string>Room</string></property></column>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="studentControlsLayout">
+          <item>
+           <widget class="QGroupBox" name="addStudentGroup">
+            <property name="title"><string>Add Student</string></property>
+            <layout class="QFormLayout" name="addStudentForm">
+             <item row="0" column="0"><widget class="QLabel" name="label_1"><property name="text"><string>Full Name:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QLineEdit" name="studentNameEdit"><property name="placeholderText"><string>e.g. Student4</string></property></widget></item>
+             <item row="1" column="0"><widget class="QLabel" name="label_2"><property name="text"><string>Academic Year:</string></property></widget></item>
+             <item row="1" column="1"><widget class="QLineEdit" name="studentYearEdit"><property name="placeholderText"><string>e.g. 1st Year</string></property></widget></item>
+             <item row="2" column="0" colspan="2"><widget class="QPushButton" name="addStudentBtn"><property name="text"><string>Add Student</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="removeStudentBtn">
+            <property name="text"><string>Remove Selected</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="assignGroup">
+            <property name="title"><string>Room Assignment</string></property>
+            <layout class="QFormLayout" name="assignForm">
+             <item row="0" column="0"><widget class="QLabel" name="label_3"><property name="text"><string>Dormitory:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QComboBox" name="assignDormCombo"/></item>
+             <item row="1" column="0"><widget class="QLabel" name="label_4"><property name="text"><string>Room:</string></property></widget></item>
+             <item row="1" column="1"><widget class="QComboBox" name="assignRoomCombo"/></item>
+             <item row="2" column="0" colspan="2"><widget class="QPushButton" name="assignStudentBtn"><property name="text"><string>Assign Selected Student</string></property></widget></item>
+             <item row="3" column="0" colspan="2"><widget class="QPushButton" name="unassignStudentBtn"><property name="text"><string>Unassign Selected Student</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <spacer name="studentSpacer">
+            <property name="orientation"><enum>Qt::Vertical</enum></property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ================= DORMITORIES TAB ================= -->
+      <widget class="QWidget" name="tabDormitories">
+       <attribute name="title">
+        <string>Dormitories</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="dormTabLayout">
+        <item>
+         <layout class="QHBoxLayout" name="dormTopBar">
+          <item><widget class="QLabel" name="label_5"><property name="text"><string>Select Dormitory:</string></property></widget></item>
+          <item><widget class="QComboBox" name="dormSelectCombo"/></item>
+          <item><widget class="QLabel" name="dormStatsLabel"><property name="text"><string>-</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="dormBottomLayout">
+          <item>
+           <widget class="QGroupBox" name="roomsGroup">
+            <property name="title"><string>Rooms</string></property>
+            <layout class="QVBoxLayout" name="roomsGroupLayout">
+             <item><widget class="QListWidget" name="roomList"/></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="dormRightLayout">
+            <item>
+             <widget class="QGroupBox" name="newDormGroup">
+              <property name="title"><string>New Dormitory</string></property>
+              <layout class="QFormLayout" name="newDormForm">
+               <item row="0" column="0"><widget class="QLabel" name="label_6"><property name="text"><string>Name:</string></property></widget></item>
+               <item row="0" column="1"><widget class="QLineEdit" name="dormNameEdit"><property name="placeholderText"><string>e.g. Dormitory C</string></property></widget></item>
+               <item row="1" column="0" colspan="2"><widget class="QPushButton" name="addDormitoryBtn"><property name="text"><string>Add Dormitory</string></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="newRoomGroup">
+              <property name="title"><string>New Room</string></property>
+              <layout class="QFormLayout" name="newRoomForm">
+               <item row="0" column="0"><widget class="QLabel" name="label_7"><property name="text"><string>Room Type:</string></property></widget></item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="roomTypeCombo">
+                 <item><property name="text"><string>Single (capacity 1)</string></property></item>
+                 <item><property name="text"><string>Double (capacity 2)</string></property></item>
+                 <item><property name="text"><string>Shared (custom capacity)</string></property></item>
+                </widget>
+               </item>
+               <item row="1" column="0"><widget class="QLabel" name="label_8"><property name="text"><string>Room Number:</string></property></widget></item>
+               <item row="1" column="1">
+                <widget class="QSpinBox" name="roomNumSpin">
+                 <property name="minimum"><number>1</number></property>
+                 <property name="maximum"><number>9999</number></property>
+                 <property name="value"><number>101</number></property>
+                </widget>
+               </item>
+               <item row="2" column="0"><widget class="QLabel" name="label_9"><property name="text"><string>Shared Capacity:</string></property></widget></item>
+               <item row="2" column="1">
+                <widget class="QSpinBox" name="sharedCapSpin">
+                 <property name="minimum"><number>2</number></property>
+                 <property name="maximum"><number>20</number></property>
+                 <property name="value"><number>3</number></property>
+                 <property name="visible"><bool>false</bool></property>
+                </widget>
+               </item>
+               <item row="3" column="0" colspan="2"><widget class="QPushButton" name="addRoomBtn"><property name="text"><string>Add Room</string></property></widget></item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <spacer name="dormSpacer">
+              <property name="orientation"><enum>Qt::Vertical</enum></property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ================= RESTAURANT TAB ================= -->
+      <widget class="QWidget" name="tabRestaurant">
+       <attribute name="title">
+        <string>Restaurant</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="restaurantTabLayout">
+        <item>
+         <layout class="QVBoxLayout" name="restaurantLeftLayout">
+          <item>
+           <layout class="QHBoxLayout" name="restaurantTopBar">
+            <item><widget class="QLabel" name="label_10"><property name="text"><string>Dormitory:</string></property></widget></item>
+            <item><widget class="QComboBox" name="restaurantDormCombo"/></item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QTextEdit" name="menuDisplay">
+            <property name="readOnly"><bool>true</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="menuGroup">
+          <property name="title"><string>Update Today's Menu</string></property>
+          <layout class="QFormLayout" name="menuForm">
+           <item row="0" column="0"><widget class="QLabel" name="label_11"><property name="text"><string>Breakfast:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLineEdit" name="breakfastEdit"/></item>
+           <item row="1" column="0"><widget class="QLabel" name="label_12"><property name="text"><string>Lunch:</string></property></widget></item>
+           <item row="1" column="1"><widget class="QLineEdit" name="lunchEdit"/></item>
+           <item row="2" column="0"><widget class="QLabel" name="label_13"><property name="text"><string>Dinner:</string></property></widget></item>
+           <item row="2" column="1"><widget class="QLineEdit" name="dinnerEdit"/></item>
+           <item row="3" column="0" colspan="2"><widget class="QPushButton" name="setMenuBtn"><property name="text"><string>Save Menu</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- ================= OVERVIEW TAB ================= -->
+      <widget class="QWidget" name="tabOverview">
+       <attribute name="title">
+        <string>Overview</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="overviewTabLayout">
+        <item>
+         <widget class="QTextEdit" name="overviewDisplay">
+          <property name="readOnly"><bool>true</bool></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
